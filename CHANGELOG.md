@@ -1,5 +1,21 @@
 # orb-standard-pipeline
 
+## `[3.11.10 2026-12-16]`
+
+### Changes
+
+- **github-update** (`git-force-update`): Fixed the merge-back intermittently skipping every `release/*` and `hotfix/*` branch with `No release and hotfix to update!`. The CircleCI checkout (blobless clone) does not always bring the remote branches, so `git branch -a` sometimes listed only `main`. The script now fetches `refs/heads/release/*` and `refs/heads/hotfix/*` explicitly and lists them with `git for-each-ref`, without depending on the `origin/` or `remotes/origin/` prefix. Each branch is checked out from `origin/<branch>` and pushed with an explicit refspec. When a merge conflicts, the merge is aborted, the remaining branches are still updated, and the job fails at the end listing the branches that need a manual merge. Before, the first conflict stopped the loop.
+
+### Added
+
+N/A
+
+### Removed
+
+N/A
+
+___
+
 ## `[3.11.8 2026-11-17]`
 
 ### Changes
